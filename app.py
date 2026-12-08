@@ -13,8 +13,8 @@ def data_url(name):
 
 st.set_page_config(page_title="PDi HSE Inspection Dashboard", layout="wide")
 st.markdown(
-    "<style>.stMainBlockContainer{padding:0;max-width:none}"
-    "iframe{height:calc(100dvh - 65px);min-height:600px}</style>",
+    "<style>.stMainBlockContainer{padding:3.75rem 0 0;max-width:none}"
+    "iframe{height:calc(100dvh - 3.75rem);min-height:600px}</style>",
     unsafe_allow_html=True,
 )
 
