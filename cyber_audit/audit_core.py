@@ -4,8 +4,10 @@ from __future__ import annotations
 import csv
 import io
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 BANK = json.loads(Path(__file__).with_name("audit_bank.json").read_text(encoding="utf-8"))
 QUESTIONS = BANK["questions"]
@@ -37,6 +39,14 @@ SCOPE_EXTRAS = [
 
 def as_date(s):
     return date.fromisoformat(s) if s else None
+
+
+def new_inspection(asof=None):
+    """Start an independent inspection with an editable reference and UK date."""
+    today = asof or datetime.now(ZoneInfo("Europe/London")).date()
+    audit = fresh(asof=today)
+    audit["meta"]["ref"] = f"INS-{today:%Y%m%d}-{uuid4().hex[:8].upper()}"
+    return audit
 
 
 def fresh(example=False, asof=None):

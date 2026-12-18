@@ -6,9 +6,15 @@ A public Streamlit demonstration with 79 checks across 23 topics, seven evidence
 
 From Overview, select **Review D08 action**. Follow **Open check D08** to see the associated evidence and guide reference. Use **Report** for an A4 PDF, a CSV of all checks or an action register.
 
-## Save a demo draft
+## Create an inspection
 
-Select **Start blank audit** to practise a review. Changes stay in the current session. Before refreshing or leaving, download a JSON draft using **Save draft to file**. Use **Open a saved audit** to resume a fictional demo. The application has no central audit database. Downloads are unencrypted.
+Select **New inspection** under the main heading. Each inspection starts with a new editable reference, today’s UK date, 79 blank checks and seven fresh evidence requests. Enter fictional details and choose **Start inspection** or **Go to evidence requests**.
+
+Use **Inspections in this session** to move between records. Each retains its own answers, actions and progress while the tab stays open. The fictional example stays separate.
+
+## Save and reopen drafts
+
+Select each inspection you want to keep and use **Save draft to file** in the sidebar before refreshing or closing the tab. Each JSON download contains one inspection. Under **Open a saved audit**, choose a demo file and select **Open draft**. There is no central audit database. Downloads are unencrypted.
 
 ## Run locally
 

@@ -16,8 +16,12 @@ if "audit" not in ss:
     ss.audit = core.fresh(example=True)
     ss.page = "Overview"
     ss.topic_idx = 0
-    ss.dirty = False
     ss.epoch = 0
+if "inspections" not in ss:
+    # Keep any draft that was already open when this version was deployed.
+    ss.inspections = [ss.audit]
+    ss.active = 0
+    ss.views = {}
 doc = ss.audit
 meta = doc["meta"]
 ans = doc["answers"]
@@ -83,9 +87,28 @@ def nav(label, page, target=None, key=None, main=False):
               on_click=go, args=(page, target), width="stretch")
 
 
+def activate(index, default_page="Overview"):
+    """Keep the current record and its position, and reset only transient controls."""
+    ss.views[ss.active] = (ss.page, ss.topic_idx)
+    ss.active = index
+    ss.audit = ss.inspections[index]
+    ss.page, ss.topic_idx = ss.views.get(index, (default_page, 0))
+    ss.epoch += 1
+    for key in ("focus", "topic_choice", "jump", "action_key", "act_filter", "problem", "created"):
+        ss.pop(key, None)
+
+
+def switch_inspection():
+    index = ss.inspection_picker
+    if index != ss.active:
+        activate(index)
+
+
 def load_audit(kind):
-    if ss.dirty and not ss.get("replace_ok", False):
-        ss.problem = "Download the draft first or confirm that you want to replace it."
+    if kind == "new":
+        ss.inspections.append(core.new_inspection())
+        activate(len(ss.inspections) - 1, "Audit details")
+        ss.created = True
         return
     try:
         if kind == "import":
@@ -98,34 +121,55 @@ def load_audit(kind):
     except ValueError as exc:
         ss.problem = str(exc)
         return
-    for k in list(ss):
-        if k not in ("epoch", "audit"):
-            del ss[k]
-    ss.audit = new
-    ss.epoch += 1
-    ss.dirty = False
-    ss.topic_idx = 0
-    ss.page = "Audit details" if kind == "new" else "Overview"
+    # Opening an identical file twice reuses its record. Different versions
+    # remain separate even when they share an editable reference.
+    if new not in ss.inspections:
+        ss.inspections.append(new)
+    activate(ss.inspections.index(new))
+    ss.page = "Overview"
 
 
-def on_edit(area, item, name, wid):
+def inspection_bar():
+    labels = []
+    for number, record in enumerate(ss.inspections, start=1):
+        m = record["meta"]
+        ref = m["ref"].strip()[:50] or "Untitled"
+        name = (m["contractor"].strip() or m["site"].strip())[:60]
+        labels.append(f"{number}  ·  {ref}" + (f"  ·  {name}" if name else ""))
+    picker, create = st.columns([3, 1.25], vertical_alignment="bottom")
+    with picker:
+        st.selectbox("Inspections in this session", range(len(labels)),
+                     index=ss.active, format_func=labels.__getitem__,
+                     key="inspection_picker", on_change=switch_inspection)
+    with create:
+        st.button("New inspection", key="new", on_click=load_audit, args=("new",),
+                  icon=":material/add:", type="primary", width="stretch")
+    if ss.page != "Audit details":
+        ss.pop("created", None)
+    elif ss.get("created", False):
+        st.success("Inspection created with 79 blank checks. You can edit the reference and date below.")
+
+
+def on_edit(area, item, name, wid, record_index):
     value = ss[wid]
     if name in core.DATE_FIELDS:
         value = value.isoformat() if value else ""
-    core.edit(ss.audit, area, item, name, value)
-    if area == "answers":
+    # Field blur and a switch can arrive together. Edit the record that owned
+    # the input, even if the active inspection has already changed.
+    core.edit(ss.inspections[record_index], area, item, name, value)
+    if area == "answers" and record_index == ss.active:
         if name == "rating":
-            ss.pop(f"fld_answers_{item}_grade", None)
+            ss.pop(f"fld_{ss.epoch}_answers_{item}_grade", None)
         if name != "confirm":
-            ss.pop(f"fld_answers_{item}_confirm", None)
-    ss.dirty = True
+            ss.pop(f"fld_{ss.epoch}_answers_{item}_confirm", None)
 
 
 def field(label, area, item, name, *, opts=None, text=False, prompt="", disabled=False):
     row = doc[area] if area == "meta" else doc[area][item]
     val = row[name]
-    wid = f"fld_{area}_{item}_{name}"
-    args = dict(key=wid, disabled=disabled, on_change=on_edit, args=(area, item, name, wid))
+    # A switch must never let a widget from the last inspection populate this one.
+    wid = f"fld_{ss.epoch}_{area}_{item}_{name}"
+    args = dict(key=wid, disabled=disabled, on_change=on_edit, args=(area, item, name, wid, ss.active))
     if name in core.DATE_FIELDS:
         st.date_input(label, value=core.as_date(val), min_value=date(1900, 1, 1),
                       max_value=date(2100, 12, 31), format="DD/MM/YYYY", **args)
@@ -154,12 +198,7 @@ def sidebar():
         html(f'<div class="pdi-row"><b>Audit progress</b><span class="pdi-small">{stats["recorded"]} / {stats["total"]}</span></div>'
              + progress(stats["recorded"], stats["total"]))
         download("Save draft to file", core.dump(doc), ".json", "application/json", key="draft")
-        if ss.dirty:
-            st.checkbox("I’m ready to replace this session", key="replace_ok")
-        if doc["example"]:
-            st.button("Start blank audit", key="new", on_click=load_audit, args=("new",), width="stretch", type="primary")
-        else:
-            st.button("New audit", key="new", on_click=load_audit, args=("new",), width="stretch")
+        st.caption("This saves the selected inspection. Download each draft you want to keep before refreshing or closing the tab.")
         with st.expander("Open a saved audit"):
             st.caption("Upload only a fictional draft saved from this public demo.")
             st.file_uploader("Audit draft", type=["json"], key=f"draft_file_{ss.epoch}")
@@ -167,7 +206,6 @@ def sidebar():
             st.button("Reload fictional example", on_click=load_audit, args=("demo",), width="stretch")
         if "problem" in ss:
             st.warning(ss.pop("problem"))
-        st.caption("Save a draft before refreshing or closing. Changes are held in this session only.")
         st.markdown(f"[HSE inspection guide ↗]({core.GUIDE_URL}#page=17)")
 
 
@@ -260,7 +298,11 @@ def details():
         for code, page, label, text in core.SCOPE_EXTRAS:
             st.markdown(f"[{code} · {label}]({core.GUIDE_URL}#page={page})  —  {text}")
         st.caption("Indicative mapping to HSE’s Cyber Security for Industrial Automation and Control Systems Inspection Guide, revision 6, Appendix 4. Confirm the scope and finding categories against the applicable contract and current procedures.")
-    nav("Go to evidence requests", "Evidence requests", main=True)
+    evidence_col, checks_col = st.columns(2)
+    with evidence_col:
+        nav("Go to evidence requests", "Evidence requests")
+    with checks_col:
+        nav("Start inspection" if not stats["recorded"] else "Continue inspection", "Audit checks", main=True)
 
 
 def evidence():
@@ -467,5 +509,6 @@ def report_page():
 html("<style>"+Path(__file__).with_name("style.css").read_text(encoding="utf-8")+"</style>")
 sidebar()
 hero()
+inspection_bar()
 dict(zip(PAGES, (overview, details, evidence, checks, actions, report_page)))[ss.page]()
 
