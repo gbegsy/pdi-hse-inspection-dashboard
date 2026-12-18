@@ -1,0 +1,752 @@
+{
+  "questions": [
+    {
+      "id": "P01",
+      "phase": "Plan",
+      "topic": "Governance and strategy",
+      "question": "Which executive is accountable for cyber security?",
+      "evidence": "Check the approved policy and trace one decision to the executive sponsor.",
+      "guide": "A1a",
+      "page": 22
+    },
+    {
+      "id": "P02",
+      "phase": "Plan",
+      "topic": "Governance and strategy",
+      "question": "Who is responsible for day-to-day cyber risk management?",
+      "evidence": "Check the appointment and delegation record against the organisation chart.",
+      "guide": "A1b",
+      "page": 22
+    },
+    {
+      "id": "P03",
+      "phase": "Plan",
+      "topic": "Governance and strategy",
+      "question": "How does senior management review cyber risks?",
+      "evidence": "Sample minutes for a risk decision, owner and follow-up.",
+      "guide": "A1c",
+      "page": 23
+    },
+    {
+      "id": "P04",
+      "phase": "Plan",
+      "topic": "Governance and strategy",
+      "question": "How do teams learn what the cyber objectives mean for their work?",
+      "evidence": "Compare a briefing with a supervisor’s account of the priorities.",
+      "guide": "B1b",
+      "page": 28
+    },
+    {
+      "id": "P05",
+      "phase": "Plan",
+      "topic": "Governance and strategy",
+      "question": "Are responsibilities clear where contractor and operator duties overlap?",
+      "evidence": "Compare role descriptions and the agreed responsibilities for one shared system.",
+      "guide": "A1b",
+      "page": 22
+    },
+    {
+      "id": "P06",
+      "phase": "Plan",
+      "topic": "Risk management",
+      "question": "Does the contractor use a documented method for assessing cyber risk?",
+      "evidence": "Trace one risk through assessment, treatment and acceptance.",
+      "guide": "A2a",
+      "page": 24
+    },
+    {
+      "id": "P07",
+      "phase": "Plan",
+      "topic": "Risk management",
+      "question": "Does the assessment cover threats and weaknesses affecting operational technology (OT)?",
+      "evidence": "Check how a recent assessment accounts for site-specific OT dependencies.",
+      "guide": "A2a",
+      "page": 24
+    },
+    {
+      "id": "P08",
+      "phase": "Plan",
+      "topic": "Risk management",
+      "question": "Which cyber events could affect a major accident hazard barrier?",
+      "evidence": "Follow one credible loss of a control function through the hazard review and safeguards.",
+      "guide": "A2a",
+      "page": 24
+    },
+    {
+      "id": "P09",
+      "phase": "Plan",
+      "topic": "Risk management",
+      "question": "Are risk assessments updated after significant changes?",
+      "evidence": "Compare a completed change record with the revised assessment.",
+      "guide": "A2a",
+      "page": 24
+    },
+    {
+      "id": "P10",
+      "phase": "Plan",
+      "topic": "Risk management",
+      "question": "How does new threat information affect the risk assessment?",
+      "evidence": "Trace one relevant advisory to a recorded decision.",
+      "guide": "A2a",
+      "page": 24
+    },
+    {
+      "id": "P11",
+      "phase": "Plan",
+      "topic": "Supply chain planning",
+      "question": "How does the contractor assess suppliers with access to OT?",
+      "evidence": "Review a supplier assessment against the access and service provided.",
+      "guide": "A4a",
+      "page": 26
+    },
+    {
+      "id": "P12",
+      "phase": "Plan",
+      "topic": "Supply chain planning",
+      "question": "Are cyber obligations clear in the contract?",
+      "evidence": "Check the signed terms for access, support and assurance duties.",
+      "guide": "A4a",
+      "page": 26
+    },
+    {
+      "id": "P13",
+      "phase": "Plan",
+      "topic": "Supply chain planning",
+      "question": "Do the requirements extend to subcontractors?",
+      "evidence": "Follow one requirement through a subcontract and its latest review.",
+      "guide": "A4a",
+      "page": 26
+    },
+    {
+      "id": "P14",
+      "phase": "Plan",
+      "topic": "Supply chain planning",
+      "question": "Are incident notification duties agreed with the operator?",
+      "evidence": "Compare time limits, triggers and contacts in the contract and response plan.",
+      "guide": "A4a",
+      "page": 26
+    },
+    {
+      "id": "P15",
+      "phase": "Plan",
+      "topic": "Asset management",
+      "question": "Does the OT register reflect the equipment in service?",
+      "evidence": "Compare an authorised site sample with the register in both directions.",
+      "guide": "A3a",
+      "page": 25
+    },
+    {
+      "id": "P16",
+      "phase": "Plan",
+      "topic": "Asset management",
+      "question": "Does the register identify assets critical to safe operation?",
+      "evidence": "Trace a criticality decision to the hazard assessment.",
+      "guide": "A3a",
+      "page": 25
+    },
+    {
+      "id": "P17",
+      "phase": "Plan",
+      "topic": "Asset management",
+      "question": "Is each sampled asset assigned to a responsible role?",
+      "evidence": "Check the register against a recent maintenance decision.",
+      "guide": "A3a",
+      "page": 25
+    },
+    {
+      "id": "P18",
+      "phase": "Plan",
+      "topic": "Asset management",
+      "question": "Does the register show lifecycle and support status?",
+      "evidence": "Review support dates and replacement plans for an ageing asset.",
+      "guide": "A3a",
+      "page": 25
+    },
+    {
+      "id": "P19",
+      "phase": "Plan",
+      "topic": "Asset management",
+      "question": "Are dependencies between systems recorded?",
+      "evidence": "Compare an approved dependency record with the recovery plan.",
+      "guide": "A3a",
+      "page": 25
+    },
+    {
+      "id": "D01",
+      "phase": "Do",
+      "topic": "User management",
+      "question": "Can access be traced to an individual user?",
+      "evidence": "Check a redacted account sample and the controls on any shared accounts.",
+      "guide": "B2a",
+      "page": 29
+    },
+    {
+      "id": "D02",
+      "phase": "Do",
+      "topic": "User management",
+      "question": "Does each role have only the access it needs?",
+      "evidence": "Compare an approved role with the permissions in a recent review.",
+      "guide": "B2d",
+      "page": 31
+    },
+    {
+      "id": "D03",
+      "phase": "Do",
+      "topic": "User management",
+      "question": "Is access changed or removed when people move or leave?",
+      "evidence": "Compare a redacted departure record with access removal dates.",
+      "guide": "B2d",
+      "page": 31
+    },
+    {
+      "id": "D04",
+      "phase": "Do",
+      "topic": "User management",
+      "question": "Are accounts reviewed at the agreed interval?",
+      "evidence": "Check the required frequency, latest review and follow-up of exceptions.",
+      "guide": "B2d",
+      "page": 31
+    },
+    {
+      "id": "D05",
+      "phase": "Do",
+      "topic": "Privileged access",
+      "question": "Is privileged access separately approved and controlled?",
+      "evidence": "Sample an approval and subsequent review of administrator access.",
+      "guide": "B2c",
+      "page": 30
+    },
+    {
+      "id": "D06",
+      "phase": "Do",
+      "topic": "Privileged access",
+      "question": "Is remote access protected by multi-factor authentication as required?",
+      "evidence": "Review the approved standard and evidence of compliance or an authorised alternative.",
+      "guide": "B2a",
+      "page": 29
+    },
+    {
+      "id": "D07",
+      "phase": "Do",
+      "topic": "Privileged access",
+      "question": "Are privileged sessions recorded and reviewed as agreed?",
+      "evidence": "Check a redacted review record and how exceptions were handled.",
+      "guide": "B2c",
+      "page": 30
+    },
+    {
+      "id": "D08",
+      "phase": "Do",
+      "topic": "Remote access",
+      "question": "Is remote access authorised before use?",
+      "evidence": "Compare a time-limited approval with a redacted session record.",
+      "guide": "B2a",
+      "page": 29
+    },
+    {
+      "id": "D09",
+      "phase": "Do",
+      "topic": "Remote access",
+      "question": "Is remote support kept within its approved system boundary?",
+      "evidence": "Review the approved design and assurance record for one support route.",
+      "guide": "B4a",
+      "page": 34
+    },
+    {
+      "id": "D10",
+      "phase": "Do",
+      "topic": "Remote access",
+      "question": "How does the site supervise and end vendor connections?",
+      "evidence": "Check a completed support job for oversight and timely withdrawal of access.",
+      "guide": "B2a",
+      "page": 29
+    },
+    {
+      "id": "D11",
+      "phase": "Do",
+      "topic": "Network architecture",
+      "question": "Are OT and business networks separated as designed?",
+      "evidence": "Review the approved design against a recent boundary assurance check.",
+      "guide": "B4a",
+      "page": 34
+    },
+    {
+      "id": "D12",
+      "phase": "Do",
+      "topic": "Network architecture",
+      "question": "Where required, is an intermediate security zone in place?",
+      "evidence": "Check design approval, review results and authorised alternatives.",
+      "guide": "B4a",
+      "page": 34
+    },
+    {
+      "id": "D13",
+      "phase": "Do",
+      "topic": "Network architecture",
+      "question": "Are system boundaries documented and current?",
+      "evidence": "Compare the controlled drawing revision with the latest approved change.",
+      "guide": "B4a",
+      "page": 34
+    },
+    {
+      "id": "D14",
+      "phase": "Do",
+      "topic": "Network architecture",
+      "question": "Are critical OT systems protected against unauthorised internet access?",
+      "evidence": "Review the boundary policy, assurance evidence and any approved exceptions.",
+      "guide": "B4a",
+      "page": 34
+    },
+    {
+      "id": "D15",
+      "phase": "Do",
+      "topic": "Secure configuration",
+      "question": "Are secure configuration standards applied to OT equipment?",
+      "evidence": "Compare an approved baseline with an authorised compliance review.",
+      "guide": "B4b",
+      "page": 34
+    },
+    {
+      "id": "D16",
+      "phase": "Do",
+      "topic": "Secure configuration",
+      "question": "Is software verified before installation?",
+      "evidence": "Follow one release through supplier checks and installation approval.",
+      "guide": "B4c",
+      "page": 35
+    },
+    {
+      "id": "D17",
+      "phase": "Do",
+      "topic": "Secure configuration",
+      "question": "Are OT changes approved through management of change?",
+      "evidence": "Sample a change for risk review, testing, authorisation and handover.",
+      "guide": "B4c",
+      "page": 35
+    },
+    {
+      "id": "D18",
+      "phase": "Do",
+      "topic": "Vulnerability management",
+      "question": "How are newly reported vulnerabilities reviewed?",
+      "evidence": "Trace one vendor notice through the review and action register.",
+      "guide": "B4d",
+      "page": 35
+    },
+    {
+      "id": "D19",
+      "phase": "Do",
+      "topic": "Vulnerability management",
+      "question": "Are patch decisions based on operational risk?",
+      "evidence": "Review a patch decision, test evidence and any deferral controls.",
+      "guide": "B4d",
+      "page": 35
+    },
+    {
+      "id": "D20",
+      "phase": "Do",
+      "topic": "Vulnerability management",
+      "question": "Are risks from unsupported systems managed?",
+      "evidence": "Check the agreed safeguards, accountable owner and replacement date.",
+      "guide": "B4d",
+      "page": 35
+    },
+    {
+      "id": "D21",
+      "phase": "Do",
+      "topic": "Vulnerability management",
+      "question": "Are vulnerability assessments suitable for the OT environment?",
+      "evidence": "Review the approved assessment method, scope and previous results with the system owner.",
+      "guide": "B4d",
+      "page": 35
+    },
+    {
+      "id": "D22",
+      "phase": "Do",
+      "topic": "Cyber awareness",
+      "question": "Have workers completed the required awareness training?",
+      "evidence": "Sample induction and refresher records against the training matrix.",
+      "guide": "B6b",
+      "page": 38
+    },
+    {
+      "id": "D23",
+      "phase": "Do",
+      "topic": "Cyber awareness",
+      "question": "Can workers recognise a suspicious event?",
+      "evidence": "Ask a worker how they would respond to unexpected removable media.",
+      "guide": "B6a",
+      "page": 38
+    },
+    {
+      "id": "D24",
+      "phase": "Do",
+      "topic": "Cyber awareness",
+      "question": "Can workers explain how to report a cyber concern?",
+      "evidence": "Compare their answer with the site reporting route.",
+      "guide": "B6a",
+      "page": 38
+    },
+    {
+      "id": "D25",
+      "phase": "Do",
+      "topic": "Specialist competence",
+      "question": "Are cyber competence requirements defined for specialist roles?",
+      "evidence": "Compare one role profile with the competence framework.",
+      "guide": "B6b",
+      "page": 38
+    },
+    {
+      "id": "D26",
+      "phase": "Do",
+      "topic": "Specialist competence",
+      "question": "Can OT specialists demonstrate the competence their role requires?",
+      "evidence": "Check recent assessments and authorisations alongside training certificates.",
+      "guide": "B6b",
+      "page": 38
+    },
+    {
+      "id": "D27",
+      "phase": "Do",
+      "topic": "Specialist competence",
+      "question": "Are contract personnel included in competence checks?",
+      "evidence": "Sample a vendor specialist’s competence check before mobilisation.",
+      "guide": "B6b",
+      "page": 38
+    },
+    {
+      "id": "D28",
+      "phase": "Do",
+      "topic": "Business resilience",
+      "question": "Is there an approved recovery plan for loss of OT services?",
+      "evidence": "Review the current plan and its links to business continuity.",
+      "guide": "B5a",
+      "page": 36
+    },
+    {
+      "id": "D29",
+      "phase": "Do",
+      "topic": "Business resilience",
+      "question": "Do recovery priorities reflect safety and operational dependencies?",
+      "evidence": "Check how the plan prioritises a critical function and its supporting services.",
+      "guide": "B5a",
+      "page": 36
+    },
+    {
+      "id": "D30",
+      "phase": "Do",
+      "topic": "Business resilience",
+      "question": "Can responders explain the recovery sequence?",
+      "evidence": "Compare a role holder’s explanation with the most recent exercise record.",
+      "guide": "D1b",
+      "page": 44
+    },
+    {
+      "id": "D31",
+      "phase": "Do",
+      "topic": "Backup management",
+      "question": "Are backups of critical OT systems completed as scheduled?",
+      "evidence": "Compare a recent backup record with scope and frequency requirements.",
+      "guide": "B5c",
+      "page": 37
+    },
+    {
+      "id": "D32",
+      "phase": "Do",
+      "topic": "Backup management",
+      "question": "Are backup copies protected from loss and unauthorised changes?",
+      "evidence": "Review access approvals and the most recent protection check.",
+      "guide": "B5c",
+      "page": 37
+    },
+    {
+      "id": "D33",
+      "phase": "Do",
+      "topic": "Backup management",
+      "question": "Are offline or isolated copies available where required?",
+      "evidence": "Check the approved storage method and evidence that a copy was recoverable.",
+      "guide": "B5c",
+      "page": 37
+    },
+    {
+      "id": "C01",
+      "phase": "Check",
+      "topic": "Independent assurance",
+      "question": "Does a competent independent reviewer assess the controls?",
+      "evidence": "Check reviewer independence, competence, scope and recent findings.",
+      "guide": "A2b",
+      "page": 24
+    },
+    {
+      "id": "C02",
+      "phase": "Check",
+      "topic": "Independent assurance",
+      "question": "Are assurance findings followed through to closure?",
+      "evidence": "Trace one prior finding to its owner, evidence and closure decision.",
+      "guide": "A2b",
+      "page": 24
+    },
+    {
+      "id": "C03",
+      "phase": "Check",
+      "topic": "Independent assurance",
+      "question": "Are controls reviewed periodically for effectiveness?",
+      "evidence": "Compare the assurance programme with results and changes made.",
+      "guide": "A2b",
+      "page": 24
+    },
+    {
+      "id": "C04",
+      "phase": "Check",
+      "topic": "Security monitoring",
+      "question": "Does monitoring cover the critical OT systems in scope?",
+      "evidence": "Compare the coverage review with the critical asset list.",
+      "guide": "C1a",
+      "page": 40
+    },
+    {
+      "id": "C05",
+      "phase": "Check",
+      "topic": "Security monitoring",
+      "question": "Are monitoring records retained and protected as required?",
+      "evidence": "Review retention requirements and evidence of restricted access.",
+      "guide": "C1b",
+      "page": 40
+    },
+    {
+      "id": "C06",
+      "phase": "Check",
+      "topic": "Security monitoring",
+      "question": "Are security alerts investigated and resolved?",
+      "evidence": "Follow one redacted alert through triage, decision and closure.",
+      "guide": "C1c",
+      "page": 41
+    },
+    {
+      "id": "C07",
+      "phase": "Check",
+      "topic": "Security monitoring",
+      "question": "Are appropriate detection measures in use?",
+      "evidence": "Review the approved detection approach and recent assurance results.",
+      "guide": "C1a",
+      "page": 40
+    },
+    {
+      "id": "C08",
+      "phase": "Check",
+      "topic": "Threat intelligence",
+      "question": "Who reviews relevant threat information and how often?",
+      "evidence": "Check the assigned role and a recent review of supplier or NCSC advisories.",
+      "guide": "C1d",
+      "page": 41
+    },
+    {
+      "id": "C09",
+      "phase": "Check",
+      "topic": "Threat intelligence",
+      "question": "Can the contractor show what changed after a relevant warning?",
+      "evidence": "Trace a warning to agreed mitigation or a documented decision to take no action.",
+      "guide": "C1d",
+      "page": 41
+    },
+    {
+      "id": "C10",
+      "phase": "Check",
+      "topic": "Resilience testing",
+      "question": "Do exercises test recovery of critical services?",
+      "evidence": "Review an exercise against its recovery objectives and recorded timings.",
+      "guide": "D1c",
+      "page": 45
+    },
+    {
+      "id": "C11",
+      "phase": "Check",
+      "topic": "Resilience testing",
+      "question": "Have backup copies been restored and the results validated?",
+      "evidence": "Check the last controlled restoration report for integrity and acceptance.",
+      "guide": "B5c",
+      "page": 37
+    },
+    {
+      "id": "C12",
+      "phase": "Check",
+      "topic": "Resilience testing",
+      "question": "Is monitoring effectiveness tested periodically?",
+      "evidence": "Check planned reviews, test results and actions for missed events.",
+      "guide": "C1e",
+      "page": 41
+    },
+    {
+      "id": "A01",
+      "phase": "Act",
+      "topic": "Incident response",
+      "question": "Is an approved response plan available to the people who need it?",
+      "evidence": "Check the controlled copy and how it is accessed during a disruption.",
+      "guide": "D1a",
+      "page": 44
+    },
+    {
+      "id": "A02",
+      "phase": "Act",
+      "topic": "Incident response",
+      "question": "Can the team escalate an incident to the operator as agreed?",
+      "evidence": "Compare the escalation matrix with a recent drill or incident timeline.",
+      "guide": "D1a",
+      "page": 44
+    },
+    {
+      "id": "A03",
+      "phase": "Act",
+      "topic": "Incident response",
+      "question": "Do response personnel understand their roles?",
+      "evidence": "Ask who leads the response and compare the answer with the duty roster.",
+      "guide": "D1b",
+      "page": 44
+    },
+    {
+      "id": "A04",
+      "phase": "Act",
+      "topic": "Incident response",
+      "question": "Can the team obtain specialist support when required?",
+      "evidence": "Review the support agreement and the last call-out check.",
+      "guide": "D1b",
+      "page": 44
+    },
+    {
+      "id": "A05",
+      "phase": "Act",
+      "topic": "Cyber exercises",
+      "question": "Have scheduled response exercises taken place?",
+      "evidence": "Compare the exercise programme with dated reports and participation.",
+      "guide": "D1c",
+      "page": 45
+    },
+    {
+      "id": "A06",
+      "phase": "Act",
+      "topic": "Cyber exercises",
+      "question": "Do exercises reflect credible offshore OT events?",
+      "evidence": "Link a scenario to a site risk, such as loss of control or communications.",
+      "guide": "D1c",
+      "page": 45
+    },
+    {
+      "id": "A07",
+      "phase": "Act",
+      "topic": "Cyber exercises",
+      "question": "Are lessons from exercises followed through to closure?",
+      "evidence": "Trace one exercise action to a completed change and retest.",
+      "guide": "D1c",
+      "page": 45
+    },
+    {
+      "id": "A08",
+      "phase": "Act",
+      "topic": "Cyber exercises",
+      "question": "Do senior managers participate in exercises or review the results?",
+      "evidence": "Look for a decision on priorities or resources after the last exercise.",
+      "guide": "D1c",
+      "page": 45
+    },
+    {
+      "id": "A09",
+      "phase": "Act",
+      "topic": "Corrective actions and learning",
+      "question": "Are corrective actions completed and verified?",
+      "evidence": "Check an overdue case and one closure supported by effectiveness evidence.",
+      "guide": "D2b",
+      "page": 46
+    },
+    {
+      "id": "A10",
+      "phase": "Act",
+      "topic": "Corrective actions and learning",
+      "question": "Do audit findings inform improvement plans?",
+      "evidence": "Trace a finding to an approved improvement and its planned outcome.",
+      "guide": "A2b",
+      "page": 24
+    },
+    {
+      "id": "A11",
+      "phase": "Act",
+      "topic": "Corrective actions and learning",
+      "question": "Are lessons shared with other teams that face the same risk?",
+      "evidence": "Check a briefing and what another site changed as a result.",
+      "guide": "D2b",
+      "page": 46
+    },
+    {
+      "id": "A12",
+      "phase": "Act",
+      "topic": "Corrective actions and learning",
+      "question": "Are improvements reviewed and prioritised by risk?",
+      "evidence": "Compare a management decision with the assessed consequence and exposure.",
+      "guide": "D2b",
+      "page": 46
+    },
+    {
+      "id": "A13",
+      "phase": "Act",
+      "topic": "Corrective actions and learning",
+      "question": "Are recurring weaknesses recognised and addressed?",
+      "evidence": "Compare two reviews for repeated findings and a change in response.",
+      "guide": "D2b",
+      "page": 46
+    },
+    {
+      "id": "A14",
+      "phase": "Act",
+      "topic": "Incident investigation",
+      "question": "Do investigations address technical, organisational and human factors?",
+      "evidence": "Trace a cause to supporting evidence, a corrective action and an effectiveness check.",
+      "guide": "D2a",
+      "page": 46
+    },
+    {
+      "id": "A15",
+      "phase": "Act",
+      "topic": "Improvement follow-up",
+      "question": "Can the contractor demonstrate that an improvement reduced risk?",
+      "evidence": "Sample an incident, audit or exercise action. Compare the original gap with follow-up results.",
+      "guide": "D2b",
+      "page": 46
+    }
+  ],
+  "requests": [
+    {
+      "id": "R01",
+      "topic": "Governance",
+      "request": "Policy, management system, nominated roles and the latest leadership review of cyber performance."
+    },
+    {
+      "id": "R02",
+      "topic": "Risk management",
+      "request": "Current risk assessments, threat reviews and improvement plan, including major accident scenarios."
+    },
+    {
+      "id": "R03",
+      "topic": "Supply chain",
+      "request": "Contract requirements, third-party access register and a recent subcontractor assurance review."
+    },
+    {
+      "id": "R04",
+      "topic": "Asset management",
+      "request": "Controlled asset register, system boundaries, ownership and lifecycle plans. Arrange a supervised review of drawings."
+    },
+    {
+      "id": "R05",
+      "topic": "Technical controls",
+      "request": "Recent records of patch decisions, remote access approvals, boundary reviews and protective controls."
+    },
+    {
+      "id": "R06",
+      "topic": "Monitoring and response",
+      "request": "Monitoring procedure, redacted alert review, response plan and recent exercise or incident follow-up."
+    },
+    {
+      "id": "R07",
+      "topic": "Competence",
+      "request": "Role requirements, training matrix, induction records and recent assessments of specialist competence."
+    }
+  ]
+}
